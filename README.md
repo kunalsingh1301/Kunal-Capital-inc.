@@ -66,3 +66,7 @@ uv run data/download.py
 
 By default this downloads the latest 5 10-K filings for AAPL, MSFT, NVDA, AMZN, and GOOGL into year folders under `data/downloads/` and writes a `manifest.json`.
 Downloaded files are gitignored; the `data/` folder itself stays in git for the script and notes.
+
+## Problems and fixes
+
+Setup problems we've hit, and how each was solved, are in [docs/error-log.md](docs/error-log.md).

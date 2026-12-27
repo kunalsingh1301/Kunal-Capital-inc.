@@ -1,0 +1,3 @@
+# Block packages published less than 7 days ago (10080 minutes), in case a new release
+# turns out to be malicious. Current pnpm reads this setting here, not from .npmrc.
+minimumReleaseAge: 10080

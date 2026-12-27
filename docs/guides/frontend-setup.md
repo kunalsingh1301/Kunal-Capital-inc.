@@ -10,7 +10,19 @@ pnpm create vite . --template react-ts
 pnpm install
 pnpm add react-router-dom @supabase/supabase-js
 pnpm add -D tailwindcss @tailwindcss/vite
-pnpm dlx shadcn@latest init
+```
+
+Before running shadcn, connect Tailwind and add the `@/` import alias. Without these, `shadcn init` fails:
+
+1. `vite.config.ts`: add `tailwindcss()` (from `@tailwindcss/vite`) to `plugins`, and `resolve: { tsconfigPaths: true }`.
+2. `tsconfig.json` and `tsconfig.app.json`: add `"paths": { "@/*": ["./src/*"] }` to `compilerOptions`.
+3. `src/index.css`: replace the contents with `@import "tailwindcss";`.
+
+Then:
+
+```bash
+pnpm dlx shadcn@latest init   # choose Radix UI, then Nova
+pnpm dlx shadcn@latest add button
 ```
 
 ## Run
@@ -24,6 +36,6 @@ pnpm dev
 ## Check
 
 ```bash
-pnpm tsc --noEmit
+pnpm tsc -b
 pnpm lint
 ```
