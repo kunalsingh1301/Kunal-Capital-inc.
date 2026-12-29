@@ -1,10 +1,32 @@
-import { Button } from '@/components/ui/button'
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from 'react-router-dom'
+
+import { useSession } from '@/lib/use-session'
+import { HomePage } from '@/pages/home'
+import { LoginPage } from '@/pages/login'
+import { SignupPage } from '@/pages/signup'
 
 export default function App() {
+  const session = useSession()
+  // Still loading: showing nothing avoids flashing the login page at signed-in users.
+  if (session === undefined) return null
+
   return (
-    <main className="flex min-h-svh flex-col items-center justify-center gap-4">
-      <h1 className="text-2xl font-semibold">Document Copilot</h1>
-      <Button>Get started</Button>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        {/* Signed-out pages. Signed-in users are sent home. */}
+        <Route element={session ? <Navigate to="/" replace /> : <Outlet />}>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+        </Route>
+
+        {/* Protected pages. Signed-out users are sent to the login page.
+            This is for convenience: the backend's 401 is what protects the data. */}
+        <Route element={session ? <Outlet /> : <Navigate to="/login" replace />}>
+          <Route path="/" element={<HomePage />} />
+        </Route>
+
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </BrowserRouter>
   )
 }
